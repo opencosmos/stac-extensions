@@ -14,7 +14,7 @@ These schemas were derived from the properties actually present on production it
 | Extension | Namespace(s) owned | Applies to | Schema |
 |-----------|--------------------|------------|--------|
 | `opencosmos` (general) | `opencosmos:<field>` (single segment) | Item, Collection, Catalog | [opencosmos/v1.0.0/schema.json](opencosmos/v1.0.0/schema.json) |
-| `opencosmos-qa` | `opencosmos:qa:*` | Item | [opencosmos-qa/v1.1.0/schema.json](opencosmos-qa/v1.1.0/schema.json) (adds the `raw_data_unusable` and `parent_rejected` rejection codes; [v1.0.0](opencosmos-qa/v1.0.0/schema.json) stays served) |
+| `opencosmos-qa` | `opencosmos:qa:*` | Item | [opencosmos-qa/v1.1.0/schema.json](opencosmos-qa/v1.1.0/schema.json) (adds the `raw_data_unusable` and `parent_rejected` rejection codes and documents `routing_codes` and `routing_reasons`, why an item is in QA; [v1.0.0](opencosmos-qa/v1.0.0/schema.json) stays served) |
 | `opencosmos-simera` | `opencosmos:simera:*` | Item | [opencosmos-simera/v1.0.0/schema.json](opencosmos-simera/v1.0.0/schema.json) |
 | `opencosmos-processing` | `opencosmos:calibration:*`, `opencosmos:georeference:*`, `opencosmos:process:*` | Item | [opencosmos-processing/v1.0.0/schema.json](opencosmos-processing/v1.0.0/schema.json) |
 | `opencosmos-isim90` | `opencosmos:isim90:*` | Item | [opencosmos-isim90/v1.0.0/schema.json](opencosmos-isim90/v1.0.0/schema.json) |

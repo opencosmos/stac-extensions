@@ -87,6 +87,23 @@
           "description": "Whether the rejection was performed manually by an operator or automatically by the QA pipeline. Constrained to these two values for now.",
           "enum": ["manual", "automated"]
         },
+        "opencosmos:qa:routing_codes": {
+          "type": "array",
+          "title": "Routing Codes",
+          "description": "The codes of the processing anomalies that put the item in a QA collection, rejected or not: the anomaly codes the processor's QI records (for example negative-pixels-excessive), not the rejection codes. An item routed only because its parent is in QA takes its parent's codes. Empty when no anomaly routed the item (for example when the QA collection was requested).",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "opencosmos:qa:routing_reasons": {
+          "type": "array",
+          "title": "Routing Reasons",
+          "description": "Human-readable reasons, one per anomaly that routed the item, each starting with its code and naming the concrete cause where the processor knows it. A reason taken from a parent product starts with 'inherited from <parent item id>: '.",
+          "items": {
+            "type": "string"
+          }
+        },
         "opencosmos:qa:rejection_codes": {
           "type": "array",
           "title": "Rejection Codes",
