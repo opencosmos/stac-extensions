@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OpenCosmos QA anomaly codes</title>
+    <style>
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        max-width: 960px;
+        margin: 3rem auto;
+        padding: 0 1.2rem;
+        color: #1b1f24;
+        line-height: 1.55;
+      }
+      h1 { margin-bottom: 0.2rem; }
+      p.lead { color: #57606a; margin-top: 0; }
+      h2 { margin-top: 2.2rem; text-transform: capitalize; }
+      table { border-collapse: collapse; width: 100%; }
+      th, td { text-align: left; padding: 0.45rem 0.7rem; border-bottom: 1px solid #d0d7de; vertical-align: top; }
+      th { background: #f6f8fa; }
+      tr:target { background: #fff8c5; }
+      code { background: #f6f8fa; padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.9em; }
+      a { color: #0969da; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      td.sev { white-space: nowrap; color: #57606a; }
+    </style>
+  </head>
+  <body>
+    <h1>OpenCosmos QA anomaly codes</h1>
+    <p class="lead">
+      The codes in <code>opencosmos:qa:routing_codes</code> and at the start of each
+      <code>opencosmos:qa:routing_reasons</code> entry of the
+      <a href="v1.1.0/schema.json">opencosmos-qa</a> extension, and in the anomalies of a
+      product's quality report. Each reason links to its code's row here. The severity is the default;
+      a processor may raise or lower it for one product.
+    </p>
+    <p>
+      <a href="#category-bands">bands</a> &middot; <a href="#category-calibration">calibration</a> &middot; <a href="#category-data">data</a> &middot; <a href="#category-geometry">geometry</a> &middot; <a href="#category-l1b-time-grid--noa-l1b">l1b time grid (noa-l1b)</a> &middot; <a href="#category-metadata">metadata</a> &middot; <a href="#category-processing">processing</a> &middot; <a href="#category-radiometry">radiometry</a> &middot; <a href="#category-telemetry">telemetry</a> &middot; <a href="#category-visual">visual</a>
+    </p>
+    <h2 id="category-bands">bands</h2>
+    <table>
+      <thead><tr><th>Code</th><th>Meaning</th><th>Default severity</th></tr></thead>
+      <tbody>
+        <tr id="band-all-underexposed"><td><a href="#band-all-underexposed"><code>band-all-underexposed</code></a></td><td>Band has no operational pixels but all are underexposed; produced as a dark scene</td><td class="sev">warn</td></tr>
+        <tr id="band-asset-coverage-skipped"><td><a href="#band-asset-coverage-skipped"><code>band-asset-coverage-skipped</code></a></td><td>Checking the band asset coverage raised and was skipped</td><td class="sev">warn</td></tr>
+        <tr id="band-asset-unmapped"><td><a href="#band-asset-unmapped"><code>band-asset-unmapped</code></a></td><td>Produced band resolves to no fixture raster_bands entry; published via the legacy asset shape</td><td class="sev">warn</td></tr>
+        <tr id="band-excluded"><td><a href="#band-excluded"><code>band-excluded</code></a></td><td>Wider non-MS band excluded from the MS group</td><td class="sev">warn</td></tr>
+        <tr id="band-key-not-in-fixture"><td><a href="#band-key-not-in-fixture"><code>band-key-not-in-fixture</code></a></td><td>A produced band key has no raster_bands entry in the mission profile; the band lacks its metadata</td><td class="sev">warn</td></tr>
+        <tr id="band-size-spread-excessive"><td><a href="#band-size-spread-excessive"><code>band-size-spread-excessive</code></a></td><td>MS band line counts differ by more than the fixture spread; short bands padded with no-data</td><td class="sev">error</td></tr>
+        <tr id="band-truncated"><td><a href="#band-truncated"><code>band-truncated</code></a></td><td>An MS band was delivered much shorter than the others; padded with no-data</td><td class="sev">error</td></tr>
+        <tr id="binning-map-serial-fallback"><td><a href="#binning-map-serial-fallback"><code>binning-map-serial-fallback</code></a></td><td>Payload serial has no spectral binning map of its own; the imager default map was used</td><td class="sev">warn</td></tr>
+        <tr id="binning-payload-config-mismatch"><td><a href="#binning-payload-config-mismatch"><code>binning-payload-config-mismatch</code></a></td><td>PMD reports a payload binning different from the one the spectral binning map assumes</td><td class="sev">warn</td></tr>
+        <tr id="binning-payload-config-unreported"><td><a href="#binning-payload-config-unreported"><code>binning-payload-config-unreported</code></a></td><td>PMD reports no payload binning on an axis the spectral binning map makes an assumption about</td><td class="sev">info</td></tr>
+        <tr id="binning-targets-unavailable"><td><a href="#binning-targets-unavailable"><code>binning-targets-unavailable</code></a></td><td>Readout has fewer native bands than the binning map expects; some target bands were not produced</td><td class="sev">warn</td></tr>
+        <tr id="product-all-bands-underexposed"><td><a href="#product-all-bands-underexposed"><code>product-all-bands-underexposed</code></a></td><td>EVERY band in the product is fully underexposed; no band carries usable signal</td><td class="sev">warn</td></tr>
+        <tr id="required-bands-missing"><td><a href="#required-bands-missing"><code>required-bands-missing</code></a></td><td>A band the product must carry is absent; downstream processing that needs it cannot run</td><td class="sev">error</td></tr>
+      </tbody>
+    </table>
+    <h2 id="category-calibration">calibration</h2>
+    <table>
+      <thead><tr><th>Code</th><th>Meaning</th><th>Default severity</th></tr></thead>
+      <tbody>
+        <tr id="abscal-gain-implausible"><td><a href="#abscal-gain-implausible"><code>abscal-gain-implausible</code></a></td><td>Absolute-calibration gain is outside the radiance-per-count range; coefficients may be inverted</td><td class="sev">error</td></tr>
+        <tr id="abscal-reflectance-implausible"><td><a href="#abscal-reflectance-implausible"><code>abscal-reflectance-implausible</code></a></td><td>Median TOA reflectance of a band is outside the physical range; absolute calibration is wrong</td><td class="sev">error</td></tr>
+        <tr id="detector-column-layout-mismatch"><td><a href="#detector-column-layout-mismatch"><code>detector-column-layout-mismatch</code></a></td><td>Derived across-track column layout contradicts the AUX declaration</td><td class="sev">error</td></tr>
+        <tr id="detector-column-layout-undeclared"><td><a href="#detector-column-layout-undeclared"><code>detector-column-layout-undeclared</code></a></td><td>Detector column layout not resolved: the resolver raised</td><td class="sev">warn</td></tr>
+        <tr id="iccdb-download-failed"><td><a href="#iccdb-download-failed"><code>iccdb-download-failed</code></a></td><td>ICCDB asset download failed; radiometric calibration fell back to identity</td><td class="sev">warn</td></tr>
+        <tr id="iccdb-no-characterisation"><td><a href="#iccdb-no-characterisation"><code>iccdb-no-characterisation</code></a></td><td>No ICCDB item covers the scene; radiometric calibration fell back to identity</td><td class="sev">warn</td></tr>
+        <tr id="iccdb-no-radiometric-item"><td><a href="#iccdb-no-radiometric-item"><code>iccdb-no-radiometric-item</code></a></td><td>The unit&#x27;s ICCDB item covering the scene has geometry only; radiometric calibration fell back to identity</td><td class="sev">warn</td></tr>
+        <tr id="iccdb-open-failed"><td><a href="#iccdb-open-failed"><code>iccdb-open-failed</code></a></td><td>ICCDB asset could not be opened (corrupt); radiometric calibration fell back to identity</td><td class="sev">warn</td></tr>
+        <tr id="iccdb-out-of-window"><td><a href="#iccdb-out-of-window"><code>iccdb-out-of-window</code></a></td><td>ICCDB items exist but none covers the scene; radiometric calibration fell back to identity</td><td class="sev">warn</td></tr>
+        <tr id="iccdb-sensor-mismatch"><td><a href="#iccdb-sensor-mismatch"><code>iccdb-sensor-mismatch</code></a></td><td>ICCDB items cover the scene but none is for this unit&#x27;s sensor; radiometric calibration fell back to identity</td><td class="sev">warn</td></tr>
+        <tr id="iccdb-service-unreachable"><td><a href="#iccdb-service-unreachable"><code>iccdb-service-unreachable</code></a></td><td>ICCDB STAC query failed; radiometric calibration fell back to identity</td><td class="sev">warn</td></tr>
+        <tr id="iccdb-unstamped-item"><td><a href="#iccdb-unstamped-item"><code>iccdb-unstamped-item</code></a></td><td>ICCDB item has no serial stamp; selected by sensor field alone, so it is not tied to this unit</td><td class="sev">warn</td></tr>
+        <tr id="iccdb-wrong-band-key"><td><a href="#iccdb-wrong-band-key"><code>iccdb-wrong-band-key</code></a></td><td>ICCDB asset lacks the requested variable/asset key; radiometric calibration fell back to identity</td><td class="sev">warn</td></tr>
+        <tr id="iccdb-wrong-selection"><td><a href="#iccdb-wrong-selection"><code>iccdb-wrong-selection</code></a></td><td>No ICCDB entry matches the configured TDI/start-row; radiometric calibration fell back to identity</td><td class="sev">warn</td></tr>
+        <tr id="identity-calibration-fallback"><td><a href="#identity-calibration-fallback"><code>identity-calibration-fallback</code></a></td><td>No ICCDB characterisation; identity calibration applied</td><td class="sev">warn</td></tr>
+        <tr id="l0-cog-fallback"><td><a href="#l0-cog-fallback"><code>l0-cog-fallback</code></a></td><td>Calibrated band production failed; L0 pixels re-encoded at L1A</td><td class="sev">warn</td></tr>
+        <tr id="tdi-fallback"><td><a href="#tdi-fallback"><code>tdi-fallback</code></a></td><td>Band TDI not read from the capture; AUX default published</td><td class="sev">warn</td></tr>
+      </tbody>
+    </table>
+    <h2 id="category-data">data</h2>
+    <table>
+      <thead><tr><th>Code</th><th>Meaning</th><th>Default severity</th></tr></thead>
+      <tbody>
+        <tr id="l1b-granule-band-sparse"><td><a href="#l1b-granule-band-sparse"><code>l1b-granule-band-sparse</code></a></td><td>A band of this granule has too few valid pixels to judge or to use</td><td class="sev">warn</td></tr>
+        <tr id="l1b-granule-missing"><td><a href="#l1b-granule-missing"><code>l1b-granule-missing</code></a></td><td>A granule of the strip failed in L1B processing and was not produced</td><td class="sev">warn</td></tr>
+        <tr id="raw-bin-missing-stub"><td><a href="#raw-bin-missing-stub"><code>raw-bin-missing-stub</code></a></td><td>Raw bin not found on disk; empty stub written</td><td class="sev">warn</td></tr>
+      </tbody>
+    </table>
+    <h2 id="category-geometry">geometry</h2>
+    <table>
+      <thead><tr><th>Code</th><th>Meaning</th><th>Default severity</th></tr></thead>
+      <tbody>
+        <tr id="along-track-correction-reverted"><td><a href="#along-track-correction-reverted"><code>along-track-correction-reverted</code></a></td><td>Along-track correction reverted: the residual after it was worse</td><td class="sev">warn</td></tr>
+        <tr id="along-track-mode-not-implemented"><td><a href="#along-track-mode-not-implemented"><code>along-track-mode-not-implemented</code></a></td><td>Along-track mode not implemented; measured only</td><td class="sev">error</td></tr>
+        <tr id="along-track-offset-measured"><td><a href="#along-track-offset-measured"><code>along-track-offset-measured</code></a></td><td>Along-track offset of unknown cause measured, not applied</td><td class="sev">info</td></tr>
+        <tr id="along-track-offset-not-applied"><td><a href="#along-track-offset-not-applied"><code>along-track-offset-not-applied</code></a></td><td>Along-track offset of unknown cause not applied (no measurement or prior, or the shift was refused)</td><td class="sev">info</td></tr>
+        <tr id="along-track-offset-unverified"><td><a href="#along-track-offset-unverified"><code>along-track-offset-unverified</code></a></td><td>Along-track offset taken from the serial&#x27;s prior, not measured; the geolocation is unconfirmed</td><td class="sev">warn</td></tr>
+        <tr id="along-track-shift-applied"><td><a href="#along-track-shift-applied"><code>along-track-shift-applied</code></a></td><td>Along-track shift applied to the line times</td><td class="sev">warn</td></tr>
+        <tr id="anc-band-window-nominal"><td><a href="#anc-band-window-nominal"><code>anc-band-window-nominal</code></a></td><td>An L0 ANC band window was placed at the AUX nominal start row or height; the PMD did not report it</td><td class="sev">warn</td></tr>
+        <tr id="anc-band-window-outside-detector"><td><a href="#anc-band-window-outside-detector"><code>anc-band-window-outside-detector</code></a></td><td>An L0 ANC band window reported by the PMD runs past the detector AUX declares</td><td class="sev">warn</td></tr>
+        <tr id="anc-head-mounting-absent"><td><a href="#anc-head-mounting-absent"><code>anc-head-mounting-absent</code></a></td><td>A binocular-capable head&#x27;s L0 ANC camera_to_body carries no mounting; the head is georeferenced without its cant until L0 is re-run</td><td class="sev">warn</td></tr>
+        <tr id="anc-vhr-placement-legacy"><td><a href="#anc-vhr-placement-legacy"><code>anc-vhr-placement-legacy</code></a></td><td>The VHR L0 ANC predates the per-band placements; bands are projected as before them (MS against PAN as in the old products) until L0 is re-run</td><td class="sev">warn</td></tr>
+        <tr id="bare-cog-georef-skipped"><td><a href="#bare-cog-georef-skipped"><code>bare-cog-georef-skipped</code></a></td><td>Probing the delivered COGs for a georeference raised and was skipped</td><td class="sev">warn</td></tr>
+        <tr id="bare-cog-no-georef"><td><a href="#bare-cog-no-georef"><code>bare-cog-no-georef</code></a></td><td>Georeferencing skipped; bare COG emitted without GCPs</td><td class="sev">warn</td></tr>
+        <tr id="derived-gsd-skipped"><td><a href="#derived-gsd-skipped"><code>derived-gsd-skipped</code></a></td><td>Deriving the GSD raised and was skipped</td><td class="sev">warn</td></tr>
+        <tr id="footprint-band-divergence"><td><a href="#footprint-band-divergence"><code>footprint-band-divergence</code></a></td><td>Per-band projected footprints diverge; per-band projection/intrinsics bug</td><td class="sev">warn</td></tr>
+        <tr id="footprint-fallback-ssp"><td><a href="#footprint-fallback-ssp"><code>footprint-fallback-ssp</code></a></td><td>Footprint corner projection failed; nav:ssp fallback used</td><td class="sev">info</td></tr>
+        <tr id="footprint-reference-band-missing"><td><a href="#footprint-reference-band-missing"><code>footprint-reference-band-missing</code></a></td><td>Fixture footprint.reference_band absent from the product; all-band envelope used</td><td class="sev">warn</td></tr>
+        <tr id="geometry-divergence"><td><a href="#geometry-divergence"><code>geometry-divergence</code></a></td><td>Published geometry diverges from its independent cross-check</td><td class="sev">warn</td></tr>
+        <tr id="geometry-readback-fallback"><td><a href="#geometry-readback-fallback"><code>geometry-readback-fallback</code></a></td><td>Item geometry fell back to the COG read-back footprint</td><td class="sev">info</td></tr>
+        <tr id="geometry-ungeoreferenced"><td><a href="#geometry-ungeoreferenced"><code>geometry-ungeoreferenced</code></a></td><td>Product could not be georeferenced; null item geometry</td><td class="sev">warn</td></tr>
+        <tr id="georef-sheared"><td><a href="#georef-sheared"><code>georef-sheared</code></a></td><td>L1A band georef is sheared on the ground; possible orientation error</td><td class="sev">warn</td></tr>
+        <tr id="gri-reference-known-blank"><td><a href="#gri-reference-known-blank"><code>gri-reference-known-blank</code></a></td><td>GRI reference cells known to be blank (no imagery to fetch) within the reported footprint</td><td class="sev">info</td></tr>
+        <tr id="gri-reference-partial"><td><a href="#gri-reference-partial"><code>gri-reference-partial</code></a></td><td>GRI reference missing for part of the reported footprint</td><td class="sev">warn</td></tr>
+        <tr id="gri-reference-unavailable"><td><a href="#gri-reference-unavailable"><code>gri-reference-unavailable</code></a></td><td>GRI reference cells missing for the strip; L1C not geometrically refined</td><td class="sev">warn</td></tr>
+        <tr id="iccdb-geom-anc-mismatch"><td><a href="#iccdb-geom-anc-mismatch"><code>iccdb-geom-anc-mismatch</code></a></td><td>The ANC camera_to_body differs from the ICCDB GEOM item&#x27;s by more than 1e-6 deg; the item is used</td><td class="sev">warn</td></tr>
+        <tr id="iccdb-geom-chain-mismatch"><td><a href="#iccdb-geom-chain-mismatch"><code>iccdb-geom-chain-mismatch</code></a></td><td>The ICCDB GEOM item&#x27;s hop chain STR2BF @ PL2STR @ PL2PL does not multiply to its PL2BF</td><td class="sev">warn</td></tr>
+        <tr id="iccdb-geom-frame-mismatch"><td><a href="#iccdb-geom-frame-mismatch"><code>iccdb-geom-frame-mismatch</code></a></td><td>The ICCDB GEOM item&#x27;s permutation is not the payload&#x27;s nominal frame; its deviation is applied in the nominal frame</td><td class="sev">warn</td></tr>
+        <tr id="iccdb-geom-mount-dropped"><td><a href="#iccdb-geom-mount-dropped"><code>iccdb-geom-mount-dropped</code></a></td><td>The ICCDB GEOM item drops the head&#x27;s AUX mount (more than half its angle away); the item is still written</td><td class="sev">warn</td></tr>
+        <tr id="iccdb-geom-pointing-rejected"><td><a href="#iccdb-geom-pointing-rejected"><code>iccdb-geom-pointing-rejected</code></a></td><td>The ICCDB GEOM item&#x27;s payload-to-body matrix is not a usable rotation; no pointing correction applied</td><td class="sev">warn</td></tr>
+        <tr id="iccdb-geom-pointing-unavailable"><td><a href="#iccdb-geom-pointing-unavailable"><code>iccdb-geom-pointing-unavailable</code></a></td><td>The ICCDB GEOM pointing correction could not be read (catalogue or asset unavailable); projected with the ANC mount only</td><td class="sev">warn</td></tr>
+        <tr id="joint-head-footprint-missing"><td><a href="#joint-head-footprint-missing"><code>joint-head-footprint-missing</code></a></td><td>A payload of a joint product has no footprint; the product geometry covers the other payloads only</td><td class="sev">warn</td></tr>
+        <tr id="l1b-geometric-failed"><td><a href="#l1b-geometric-failed"><code>l1b-geometric-failed</code></a></td><td>Geometric validation failed for the L1B product</td><td class="sev">warn</td></tr>
+        <tr id="l1b-geometric-unmeasured"><td><a href="#l1b-geometric-unmeasured"><code>l1b-geometric-unmeasured</code></a></td><td>Geometric validation reported failed but measured no finite error</td><td class="sev">warn</td></tr>
+        <tr id="l1b-mosaic-band-omitted"><td><a href="#l1b-mosaic-band-omitted"><code>l1b-mosaic-band-omitted</code></a></td><td>NOA left a band out of the joint mosaic; the L1B product has no such band</td><td class="sev">error</td></tr>
+        <tr id="l1b-mosaic-band-shape-adjusted"><td><a href="#l1b-mosaic-band-shape-adjusted"><code>l1b-mosaic-band-shape-adjusted</code></a></td><td>NOA mosaicked a band after padding or cropping it to the size of the other bands</td><td class="sev">warn</td></tr>
+        <tr id="l1c-refinement-skipped"><td><a href="#l1c-refinement-skipped"><code>l1c-refinement-skipped</code></a></td><td>L1C geometric refinement was not run or not applied; the L1C carries the L1B geolocation</td><td class="sev">warn</td></tr>
+        <tr id="l1c-tile-partial-unverified"><td><a href="#l1c-tile-partial-unverified"><code>l1c-tile-partial-unverified</code></a></td><td>L1C tile of a partly acquired granule has too few consistent reference matches to verify its geometric refinement</td><td class="sev">info</td></tr>
+        <tr id="l1c-tile-residual-high"><td><a href="#l1c-tile-residual-high"><code>l1c-tile-residual-high</code></a></td><td>L1C tile sits further from the geometric refinement fit than the threshold allows</td><td class="sev">warn</td></tr>
+        <tr id="l1c-tile-residual-not-computed"><td><a href="#l1c-tile-residual-not-computed"><code>l1c-tile-residual-not-computed</code></a></td><td>L1C tile refinement residual could not be computed from the pipeline&#x27;s inputs</td><td class="sev">warn</td></tr>
+        <tr id="l1c-tile-unverified"><td><a href="#l1c-tile-unverified"><code>l1c-tile-unverified</code></a></td><td>L1C tile has too few consistent reference matches to verify its geometric refinement</td><td class="sev">warn</td></tr>
+        <tr id="swath-divergence"><td><a href="#swath-divergence"><code>swath-divergence</code></a></td><td>Per-head across-track swaths diverge; PAN/MS ground swath differs</td><td class="sev">warn</td></tr>
+        <tr id="view-angle-implausible"><td><a href="#view-angle-implausible"><code>view-angle-implausible</code></a></td><td>view:off_nadir implausible for an earth-imaging acquisition; check the declared window</td><td class="sev">warn</td></tr>
+        <tr id="view-angles-skipped"><td><a href="#view-angles-skipped"><code>view-angles-skipped</code></a></td><td>Computing the view angles raised and was skipped</td><td class="sev">warn</td></tr>
+      </tbody>
+    </table>
+    <h2 id="category-l1b-time-grid--noa-l1b">l1b time grid (noa-l1b)</h2>
+    <table>
+      <thead><tr><th>Code</th><th>Meaning</th><th>Default severity</th></tr></thead>
+      <tbody>
+        <tr id="l1b-granule-geometry-degraded"><td><a href="#l1b-granule-geometry-degraded"><code>l1b-granule-geometry-degraded</code></a></td><td>The L1B granule&#x27;s geometry is degraded</td><td class="sev">set by the check</td></tr>
+        <tr id="l1b-granule-partial"><td><a href="#l1b-granule-partial"><code>l1b-granule-partial</code></a></td><td>The L1B granule extends beyond the acquired strip; part of it is padding</td><td class="sev">set by the check</td></tr>
+        <tr id="time-grid-alignment-not-assured"><td><a href="#time-grid-alignment-not-assured"><code>time-grid-alignment-not-assured</code></a></td><td>The two heads of the mosaic are too far apart for the time grid to align them</td><td class="sev">set by the check</td></tr>
+        <tr id="time-grid-exposure-times-fallback"><td><a href="#time-grid-exposure-times-fallback"><code>time-grid-exposure-times-fallback</code></a></td><td>Granule exposure times were taken from the L1A interval, not the time grid</td><td class="sev">set by the check</td></tr>
+        <tr id="time-grid-l0-shift-unknown"><td><a href="#time-grid-l0-shift-unknown"><code>time-grid-l0-shift-unknown</code></a></td><td>The L0 along-track shift is unknown, so the time grid cannot account for it</td><td class="sev">set by the check</td></tr>
+        <tr id="time-grid-mosaic-one-head"><td><a href="#time-grid-mosaic-one-head"><code>time-grid-mosaic-one-head</code></a></td><td>One head was left out of the mosaic because the heads were too far apart</td><td class="sev">set by the check</td></tr>
+        <tr id="time-grid-nadir-offset"><td><a href="#time-grid-nadir-offset"><code>time-grid-nadir-offset</code></a></td><td>The median nadir offset of a head, recorded for the time grid</td><td class="sev">set by the check</td></tr>
+        <tr id="time-grid-psm-unavailable"><td><a href="#time-grid-psm-unavailable"><code>time-grid-psm-unavailable</code></a></td><td>The sensor model of a head could not be built; its static nadir offset was used</td><td class="sev">set by the check</td></tr>
+        <tr id="time-grid-unavailable"><td><a href="#time-grid-unavailable"><code>time-grid-unavailable</code></a></td><td>Granules could not be cut on the UTC time grid; the index cut was used</td><td class="sev">set by the check</td></tr>
+      </tbody>
+    </table>
+    <h2 id="category-metadata">metadata</h2>
+    <table>
+      <thead><tr><th>Code</th><th>Meaning</th><th>Default severity</th></tr></thead>
+      <tbody>
+        <tr id="activity-id-reconciled"><td><a href="#activity-id-reconciled"><code>activity-id-reconciled</code></a></td><td>Manifest activity_id did not resolve; the id was reconciled from the acquisition window</td><td class="sev">warn</td></tr>
+        <tr id="activity-id-unresolved"><td><a href="#activity-id-unresolved"><code>activity-id-unresolved</code></a></td><td>Manifest activity_id does not resolve and no unique same-window activity matched; kept verbatim</td><td class="sev">warn</td></tr>
+        <tr id="activity-id-unverified"><td><a href="#activity-id-unverified"><code>activity-id-unverified</code></a></td><td>The activities service could not answer, so the recorded activity_id is unverified</td><td class="sev">warn</td></tr>
+        <tr id="activity-not-acquired"><td><a href="#activity-not-acquired"><code>activity-not-acquired</code></a></td><td>Ops records the activity as not acquired (cancelled, failed, rejected or expired)</td><td class="sev">warn</td></tr>
+        <tr id="activity-payloads-not-delivered"><td><a href="#activity-payloads-not-delivered"><code>activity-payloads-not-delivered</code></a></td><td>The activity requested a payload the package does not list as active</td><td class="sev">warn</td></tr>
+        <tr id="anc-frame-unexpected"><td><a href="#anc-frame-unexpected"><code>anc-frame-unexpected</code></a></td><td>ANC TPV coordinate frame is not one msp can convert; nav:ssp_* left planner-derived</td><td class="sev">warn</td></tr>
+        <tr id="anc-inheritance-omitted"><td><a href="#anc-inheritance-omitted"><code>anc-inheritance-omitted</code></a></td><td>L0 ANC inheritance failed; L1A omits the ANC asset</td><td class="sev">warn</td></tr>
+        <tr id="ancillary-extrapolated"><td><a href="#ancillary-extrapolated"><code>ancillary-extrapolated</code></a></td><td>Part of the acquisition window falls outside the telemetry span; those values are extrapolated</td><td class="sev">warn</td></tr>
+        <tr id="aux-characteristics-missing"><td><a href="#aux-characteristics-missing"><code>aux-characteristics-missing</code></a></td><td>No AUX entry for a payload serial; per-imager calibration defaults were used</td><td class="sev">warn</td></tr>
+        <tr id="band-key-source-conflict"><td><a href="#band-key-source-conflict"><code>band-key-source-conflict</code></a></td><td>Wavelength band-key matcher disagrees with the fixture raw-band-id index; the fixture index was used</td><td class="sev">warn</td></tr>
+        <tr id="band-order-fallback"><td><a href="#band-order-fallback"><code>band-order-fallback</code></a></td><td>Raw band order chosen by fallback: the reader does not know this imager&#x27;s hardware family</td><td class="sev">warn</td></tr>
+        <tr id="band-spectral-out-of-window"><td><a href="#band-spectral-out-of-window"><code>band-spectral-out-of-window</code></a></td><td>Reference band centre wavelength falls outside the nominal band window; the reference value was used</td><td class="sev">warn</td></tr>
+        <tr id="calibration-activity-null"><td><a href="#calibration-activity-null"><code>calibration-activity-null</code></a></td><td>Could not resolve calibration_activity; defaulted to null</td><td class="sev">info</td></tr>
+        <tr id="calval-slot-parent-mismatch"><td><a href="#calval-slot-parent-mismatch"><code>calval-slot-parent-mismatch</code></a></td><td>Runtime calibration_activity disagrees with the parent id&#x27;s calval slot; the parent slot was inherited</td><td class="sev">warn</td></tr>
+        <tr id="clock-unsynchronised"><td><a href="#clock-unsynchronised"><code>clock-unsynchronised</code></a></td><td>Payload capture clock was not synchronised; per-line UTC anchored to the commanded acquisition window</td><td class="sev">warn</td></tr>
+        <tr id="emergency-undetermined"><td><a href="#emergency-undetermined"><code>emergency-undetermined</code></a></td><td>Could not read an activity priority; opencosmos:emergency defaulted to false unconfirmed</td><td class="sev">warn</td></tr>
+        <tr id="geometry-provisional"><td><a href="#geometry-provisional"><code>geometry-provisional</code></a></td><td>Footprint projected through optics that do not span the detector rows the capture addressed; along-track bias is undetected by the footprint guards</td><td class="sev">warn</td></tr>
+        <tr id="gsd-affine-divergence"><td><a href="#gsd-affine-divergence"><code>gsd-affine-divergence</code></a></td><td>Published gsd disagrees with the ground sample spacing of the delivered affine; the metadata path (nominal altitude) and the geometry path (real ephemeris) have diverged</td><td class="sev">warn</td></tr>
+        <tr id="gsd-nominal-divergence"><td><a href="#gsd-nominal-divergence"><code>gsd-nominal-divergence</code></a></td><td>Computed GSD disagrees with the vendor-declared nominal GSD by more than the payload tolerance</td><td class="sev">warn</td></tr>
+        <tr id="imager-identity-unverified"><td><a href="#imager-identity-unverified"><code>imager-identity-unverified</code></a></td><td>Binary carries no readable product id; serial-resolved imager family unverified</td><td class="sev">warn</td></tr>
+        <tr id="l1b-align-qa-metrics-missing"><td><a href="#l1b-align-qa-metrics-missing"><code>l1b-align-qa-metrics-missing</code></a></td><td>Aligner quality metrics file missing</td><td class="sev">warn</td></tr>
+        <tr id="l1b-align-qa-metrics-unreadable"><td><a href="#l1b-align-qa-metrics-unreadable"><code>l1b-align-qa-metrics-unreadable</code></a></td><td>Aligner quality metrics file unreadable</td><td class="sev">warn</td></tr>
+        <tr id="l1b-parent-qi-missing"><td><a href="#l1b-parent-qi-missing"><code>l1b-parent-qi-missing</code></a></td><td>Parent QI report missing or unreadable</td><td class="sev">warn</td></tr>
+        <tr id="l1b-parent-qi-schema-mismatch"><td><a href="#l1b-parent-qi-schema-mismatch"><code>l1b-parent-qi-schema-mismatch</code></a></td><td>Parent QI report kept, but written in an older format</td><td class="sev">warn</td></tr>
+        <tr id="l1b-qa-mask-unreadable"><td><a href="#l1b-qa-mask-unreadable"><code>l1b-qa-mask-unreadable</code></a></td><td>An L1B band&#x27;s QA mask is missing or unreadable; no granule statistics for that band</td><td class="sev">warn</td></tr>
+        <tr id="l1c-parent-qi-missing"><td><a href="#l1c-parent-qi-missing"><code>l1c-parent-qi-missing</code></a></td><td>Parent QI report missing or unreadable</td><td class="sev">warn</td></tr>
+        <tr id="l1c-parent-qi-schema-mismatch"><td><a href="#l1c-parent-qi-schema-mismatch"><code>l1c-parent-qi-schema-mismatch</code></a></td><td>Parent QI report kept, but written in an older format</td><td class="sev">warn</td></tr>
+        <tr id="l2a-parent-qi-missing"><td><a href="#l2a-parent-qi-missing"><code>l2a-parent-qi-missing</code></a></td><td>Parent QI report missing or unreadable</td><td class="sev">warn</td></tr>
+        <tr id="l2a-parent-qi-schema-mismatch"><td><a href="#l2a-parent-qi-schema-mismatch"><code>l2a-parent-qi-schema-mismatch</code></a></td><td>Parent QI report kept, but written in an older format</td><td class="sev">warn</td></tr>
+        <tr id="manifest-window-empty"><td><a href="#manifest-window-empty"><code>manifest-window-empty</code></a></td><td>The package manifest&#x27;s commanded window is empty (its end is not after its start); the sensing window was compared against the activity record&#x27;s window, or not compared</td><td class="sev">warn</td></tr>
+        <tr id="mph-skipped"><td><a href="#mph-skipped"><code>mph-skipped</code></a></td><td>Writing the MPH metadata asset raised and was skipped</td><td class="sev">warn</td></tr>
+        <tr id="ofe-positions-unidentified"><td><a href="#ofe-positions-unidentified"><code>ofe-positions-unidentified</code></a></td><td>OFE thermal telemetry readings carry no position label; they are keyed by packet index</td><td class="sev">warn</td></tr>
+        <tr id="ofe-telemetry-missing"><td><a href="#ofe-telemetry-missing"><code>ofe-telemetry-missing</code></a></td><td>No OFE thermal telemetry for a payload whose thermal solution should report it</td><td class="sev">warn</td></tr>
+        <tr id="onboard-aux-overlay-unreadable"><td><a href="#onboard-aux-overlay-unreadable"><code>onboard-aux-overlay-unreadable</code></a></td><td>On-board AUX overlay unreadable; the online AUX values were used</td><td class="sev">warn</td></tr>
+        <tr id="onboard-binning-across-track-unconfirmed"><td><a href="#onboard-binning-across-track-unconfirmed"><code>onboard-binning-across-track-unconfirmed</code></a></td><td>Across-track binning was assumed equal to the measured along-track factor; neither a thumbnail nor the native detector width could confirm it independently</td><td class="sev">info</td></tr>
+        <tr id="onboard-binning-aux-divergence"><td><a href="#onboard-binning-aux-divergence"><code>onboard-binning-aux-divergence</code></a></td><td>The binning factor measured from the binary differs from the AUX per-band nominal; the measurement wins and the nominal is recorded for reconciliation. Expected, not a defect: the nominal is only the fallback and a payload flies 1x, 2x or 4x</td><td class="sev">info</td></tr>
+        <tr id="onboard-binning-inconsistent"><td><a href="#onboard-binning-inconsistent"><code>onboard-binning-inconsistent</code></a></td><td>The capture contradicts itself about on-board spatial binning (measures disagree, or the declared factor contradicts the derived one); the derived factor is published when one exists</td><td class="sev">warn</td></tr>
+        <tr id="onboard-binning-undeclared"><td><a href="#onboard-binning-undeclared"><code>onboard-binning-undeclared</code></a></td><td>The binary declares no on-board spatial binning factor (no per-band binning bytes, and a session factor of 0 or none); that 0 is treated as invalid, never as 1, and the factor derived from the capture is used</td><td class="sev">warn</td></tr>
+        <tr id="onboard-binning-undetermined"><td><a href="#onboard-binning-undetermined"><code>onboard-binning-undetermined</code></a></td><td>On-board spatial binning could not be established from the capture or the payload&#x27;s declaration; the band publishes the AUX nominal (or 1 when AUX has none), which is not a measurement</td><td class="sev">warn</td></tr>
+        <tr id="onboard-binning-unverified"><td><a href="#onboard-binning-unverified"><code>onboard-binning-unverified</code></a></td><td>The binning factor is the payload&#x27;s declared value; nothing in the capture could measure it</td><td class="sev">info</td></tr>
+        <tr id="onboard-profile-overlay-unreadable"><td><a href="#onboard-profile-overlay-unreadable"><code>onboard-profile-overlay-unreadable</code></a></td><td>On-board profile overlay unreadable; the online mission profile was used</td><td class="sev">warn</td></tr>
+        <tr id="optics-missing"><td><a href="#optics-missing"><code>optics-missing</code></a></td><td>ANC optics unresolved; extrinsics-only ANC written, intrinsics omitted</td><td class="sev">warn</td></tr>
+        <tr id="orbit-direction-divergence"><td><a href="#orbit-direction-divergence"><code>orbit-direction-divergence</code></a></td><td>Orbit direction from telemetry disagrees with the orbit model (SGP4/TLE); &#x27;unknown&#x27; recorded</td><td class="sev">error</td></tr>
+        <tr id="orbit-direction-unresolved"><td><a href="#orbit-direction-unresolved"><code>orbit-direction-unresolved</code></a></td><td>Orbit direction could not be computed (no telemetry, ephemeris or SGP4); &#x27;unknown&#x27; recorded</td><td class="sev">warn</td></tr>
+        <tr id="orbit-number-predicted"><td><a href="#orbit-number-predicted"><code>orbit-number-predicted</code></a></td><td>Orbit number carries status PREDICTED; the value may be revised later</td><td class="sev">info</td></tr>
+        <tr id="orbit-number-response-unparseable"><td><a href="#orbit-number-response-unparseable"><code>orbit-number-response-unparseable</code></a></td><td>Orbit number service answered 2xx but the payload could not be read; client/contract bug</td><td class="sev">error</td></tr>
+        <tr id="orbit-number-service-no-data"><td><a href="#orbit-number-service-no-data"><code>orbit-number-service-no-data</code></a></td><td>Orbit number service healthy but has no revolution row for the acquisition date</td><td class="sev">warn</td></tr>
+        <tr id="orbit-number-service-unreachable"><td><a href="#orbit-number-service-unreachable"><code>orbit-number-service-unreachable</code></a></td><td>Orbit number service unreachable (connection error/timeout/non-2xx); retry-able</td><td class="sev">warn</td></tr>
+        <tr id="orbit-number-tle-fallback"><td><a href="#orbit-number-tle-fallback"><code>orbit-number-tle-fallback</code></a></td><td>Orbit number service unavailable; derived from TLE/SGP4 propagation</td><td class="sev">warn</td></tr>
+        <tr id="orbit-number-unresolved"><td><a href="#orbit-number-unresolved"><code>orbit-number-unresolved</code></a></td><td>Absolute orbit number could not be resolved; the id group_id slot and sat:absolute_orbit are placeholders</td><td class="sev">error</td></tr>
+        <tr id="payload-identity-from-path"><td><a href="#payload-identity-from-path"><code>payload-identity-from-path</code></a></td><td>Payload serial taken from the staging path; no manifest serial reached L0</td><td class="sev">info</td></tr>
+        <tr id="payload-identity-path-mismatch"><td><a href="#payload-identity-path-mismatch"><code>payload-identity-path-mismatch</code></a></td><td>Staging path names a different payload serial or sensor position than the one resolved</td><td class="sev">warn</td></tr>
+        <tr id="payload-metadata-skipped"><td><a href="#payload-metadata-skipped"><code>payload-metadata-skipped</code></a></td><td>Writing the payload metadata (PMD) raised and was skipped</td><td class="sev">warn</td></tr>
+        <tr id="placeholder-orbit"><td><a href="#placeholder-orbit"><code>placeholder-orbit</code></a></td><td>Orbit number unresolved by service and TLE; planner default used</td><td class="sev">error</td></tr>
+        <tr id="placeholder-serial"><td><a href="#placeholder-serial"><code>placeholder-serial</code></a></td><td>No payload serial; an UNKNOWN placeholder serial was emitted</td><td class="sev">warn</td></tr>
+        <tr id="pmd-inheritance-stub"><td><a href="#pmd-inheritance-stub"><code>pmd-inheritance-stub</code></a></td><td>L0 PMD inheritance failed; stub used</td><td class="sev">warn</td></tr>
+        <tr id="pmd-time-anchor-pps-disagreement"><td><a href="#pmd-time-anchor-pps-disagreement"><code>pmd-time-anchor-pps-disagreement</code></a></td><td>PMD platform time anchor disagrees with its own GNSS PPS edges; along-track position may be shifted</td><td class="sev">warn</td></tr>
+        <tr id="processing-stopped"><td><a href="#processing-stopped"><code>processing-stopped</code></a></td><td>Rules overlay requested a processing stop; downstream not launched</td><td class="sev">warn</td></tr>
+        <tr id="qi-skipped"><td><a href="#qi-skipped"><code>qi-skipped</code></a></td><td>Writing the QI report raised and was skipped</td><td class="sev">warn</td></tr>
+        <tr id="raw-data-rejected"><td><a href="#raw-data-rejected"><code>raw-data-rejected</code></a></td><td>The raw payload data could not be decoded into a product; the L0 was rejected to the QA collection</td><td class="sev">error</td></tr>
+        <tr id="raw-file-skipped"><td><a href="#raw-file-skipped"><code>raw-file-skipped</code></a></td><td>Staging the raw payload file raised and was skipped</td><td class="sev">warn</td></tr>
+        <tr id="reader-metadata-failed"><td><a href="#reader-metadata-failed"><code>reader-metadata-failed</code></a></td><td>Reading the payload session metadata failed; the PMD is a stub envelope</td><td class="sev">error</td></tr>
+        <tr id="reprocessing-undetermined"><td><a href="#reprocessing-undetermined"><code>reprocessing-undetermined</code></a></td><td>Could not determine nominal-vs-reprocessing from any available source; assumed nominal</td><td class="sev">info</td></tr>
+        <tr id="rules-service-unreachable"><td><a href="#rules-service-unreachable"><code>rules-service-unreachable</code></a></td><td>Rules service unreachable; processed against the nominal fixture</td><td class="sev">warn</td></tr>
+        <tr id="scene-type-eclipse-disagreement"><td><a href="#scene-type-eclipse-disagreement"><code>scene-type-eclipse-disagreement</code></a></td><td>Satellite was in eclipse but the product id&#x27;s scene_type is not &#x27;E&#x27;</td><td class="sev">warn</td></tr>
+        <tr id="scene-type-undetermined"><td><a href="#scene-type-undetermined"><code>scene-type-undetermined</code></a></td><td>scene_type could not be computed (no window, no usable TLE, or propagation failure); &#x27;A&#x27; recorded</td><td class="sev">warn</td></tr>
+        <tr id="sensing-window-mismatch"><td><a href="#sensing-window-mismatch"><code>sensing-window-mismatch</code></a></td><td>Delivered sensing window differs from the commanded acquisition window; the imager did not run for the commanded duration</td><td class="sev">warn</td></tr>
+        <tr id="session-id-mismatch"><td><a href="#session-id-mismatch"><code>session-id-mismatch</code></a></td><td>Binary session id disagrees with the manifest session id; the binary id was used</td><td class="sev">warn</td></tr>
+        <tr id="session-id-not-derived"><td><a href="#session-id-not-derived"><code>session-id-not-derived</code></a></td><td>Session-id derivation is enabled but the orbit number is a placeholder; the 0 sentinel was kept</td><td class="sev">warn</td></tr>
+        <tr id="stac-item-invalid"><td><a href="#stac-item-invalid"><code>stac-item-invalid</code></a></td><td>Product STAC item fails schema validation; published as-is and recorded here</td><td class="sev">error</td></tr>
+        <tr id="telemetry-check-inoperative"><td><a href="#telemetry-check-inoperative"><code>telemetry-check-inoperative</code></a></td><td>A chain-blocking telemetry QA check could not run; its verdict is not a pass</td><td class="sev">warn</td></tr>
+        <tr id="time-sync-platform-synthesised"><td><a href="#time-sync-platform-synthesised"><code>time-sync-platform-synthesised</code></a></td><td>No TimeSync packet on the wire; the georeference platform-time anchor was fabricated, not measured</td><td class="sev">info</td></tr>
+        <tr id="visual-degraded-enhancement"><td><a href="#visual-degraded-enhancement"><code>visual-degraded-enhancement</code></a></td><td>Frame too large for the recipe&#x27;s whole-array stretch; the bounded percentile stretch was used</td><td class="sev">warn</td></tr>
+        <tr id="visual-degraded-monochrome"><td><a href="#visual-degraded-monochrome"><code>visual-degraded-monochrome</code></a></td><td>Visual recipe unsatisfiable for the bands delivered; a monochrome single-band preview was produced</td><td class="sev">warn</td></tr>
+        <tr id="visual-degraded-reflectance"><td><a href="#visual-degraded-reflectance"><code>visual-degraded-reflectance</code></a></td><td>Reflectance visual not possible for this product; the bounded percentile stretch was used</td><td class="sev">warn</td></tr>
+      </tbody>
+    </table>
+    <h2 id="category-processing">processing</h2>
+    <table>
+      <thead><tr><th>Code</th><th>Meaning</th><th>Default severity</th></tr></thead>
+      <tbody>
+        <tr id="processing-step-skipped"><td><a href="#processing-step-skipped"><code>processing-step-skipped</code></a></td><td>A guarded processing step raised and was skipped; the product ships without its output</td><td class="sev">warn</td></tr>
+      </tbody>
+    </table>
+    <h2 id="category-radiometry">radiometry</h2>
+    <table>
+      <thead><tr><th>Code</th><th>Meaning</th><th>Default severity</th></tr></thead>
+      <tbody>
+        <tr id="capture-saturation-skipped"><td><a href="#capture-saturation-skipped"><code>capture-saturation-skipped</code></a></td><td>Reading the capture&#x27;s saturation ceiling raised and was skipped; the AUX value stands</td><td class="sev">warn</td></tr>
+        <tr id="dark-signal-bias-only"><td><a href="#dark-signal-bias-only"><code>dark-signal-bias-only</code></a></td><td>Dark-signal correction fell back to BIAS-only</td><td class="sev">warn</td></tr>
+        <tr id="dead-columns-excessive"><td><a href="#dead-columns-excessive"><code>dead-columns-excessive</code></a></td><td>A band&#x27;s dead-column share exceeds the fixture threshold</td><td class="sev">warn</td></tr>
+        <tr id="defective-excessive"><td><a href="#defective-excessive"><code>defective-excessive</code></a></td><td>A band&#x27;s defective share of its valid pixels exceeds the fixture threshold</td><td class="sev">error</td></tr>
+        <tr id="iccdb-binned-columns-not-applied"><td><a href="#iccdb-binned-columns-not-applied"><code>iccdb-binned-columns-not-applied</code></a></td><td>Binned bands kept the per-column dark, flat field and defect map at identity (binned readout not characterised)</td><td class="sev">warn</td></tr>
+        <tr id="iccdb-column-count-mismatch"><td><a href="#iccdb-column-count-mismatch"><code>iccdb-column-count-mismatch</code></a></td><td>An ICCDB per-column array is narrower or wider than the detector; it was applied from column 0</td><td class="sev">warn</td></tr>
+        <tr id="joint-head-scale-mismatch"><td><a href="#joint-head-scale-mismatch"><code>joint-head-scale-mismatch</code></a></td><td>The heads of a joint product carry different scale or offset for the same band; their DN are not comparable</td><td class="sev">warn</td></tr>
+        <tr id="l1b-mosaic-equalization-limited"><td><a href="#l1b-mosaic-equalization-limited"><code>l1b-mosaic-equalization-limited</code></a></td><td>A band&#x27;s optic-to-optic equalization sits at the gain or offset limit NOA clamps it to</td><td class="sev">warn</td></tr>
+        <tr id="l1b-mosaic-equalization-not-fitted"><td><a href="#l1b-mosaic-equalization-not-fitted"><code>l1b-mosaic-equalization-not-fitted</code></a></td><td>NOA&#x27;s optic-to-optic equalization of a band was not fitted or was rejected; the identity was applied</td><td class="sev">warn</td></tr>
+        <tr id="l1b-radiometric-rejected"><td><a href="#l1b-radiometric-rejected"><code>l1b-radiometric-rejected</code></a></td><td>Radiometric validation rejected the L1B product</td><td class="sev">warn</td></tr>
+        <tr id="l1b-radiometric-unmeasured"><td><a href="#l1b-radiometric-unmeasured"><code>l1b-radiometric-unmeasured</code></a></td><td>Radiometric validation reported REJECTED but evaluated no band</td><td class="sev">warn</td></tr>
+        <tr id="missing-lines-excessive"><td><a href="#missing-lines-excessive"><code>missing-lines-excessive</code></a></td><td>A band&#x27;s missing lines exceed the fixture fraction of its height</td><td class="sev">error</td></tr>
+        <tr id="missing-lines-nodata"><td><a href="#missing-lines-nodata"><code>missing-lines-nodata</code></a></td><td>Lines missing from the capture; written as no-data rows</td><td class="sev">warn</td></tr>
+        <tr id="missing-lines-unusable"><td><a href="#missing-lines-unusable"><code>missing-lines-unusable</code></a></td><td>Too little of the strip is usable after the lost lines</td><td class="sev">error</td></tr>
+        <tr id="negative-pixels-excessive"><td><a href="#negative-pixels-excessive"><code>negative-pixels-excessive</code></a></td><td>A band&#x27;s negative-pixel no-data fraction exceeds the fixture threshold</td><td class="sev">warn</td></tr>
+        <tr id="negative-pixels-nodata"><td><a href="#negative-pixels-nodata"><code>negative-pixels-nodata</code></a></td><td>Pixels negative after dark subtraction; flagged as no-data</td><td class="sev">info</td></tr>
+        <tr id="nodata-excessive"><td><a href="#nodata-excessive"><code>nodata-excessive</code></a></td><td>A band&#x27;s no-data share exceeds the fixture threshold</td><td class="sev">error</td></tr>
+        <tr id="rescale-clipped"><td><a href="#rescale-clipped"><code>rescale-clipped</code></a></td><td>Fixed-scale rescale clipped pixels above the codebook ceiling</td><td class="sev">warn</td></tr>
+        <tr id="rescale-clipped-excessive"><td><a href="#rescale-clipped-excessive"><code>rescale-clipped-excessive</code></a></td><td>A band&#x27;s clipped-pixel fraction exceeds the fixture threshold</td><td class="sev">warn</td></tr>
+        <tr id="sanity-checks-skipped"><td><a href="#sanity-checks-skipped"><code>sanity-checks-skipped</code></a></td><td>Sanity checks raised and were skipped</td><td class="sev">warn</td></tr>
+        <tr id="saturated-excessive"><td><a href="#saturated-excessive"><code>saturated-excessive</code></a></td><td>A band&#x27;s saturated share of its valid pixels exceeds the fixture threshold</td><td class="sev">error</td></tr>
+        <tr id="statistics-skipped"><td><a href="#statistics-skipped"><code>statistics-skipped</code></a></td><td>Band statistics raised and were skipped</td><td class="sev">warn</td></tr>
+        <tr id="uncalibrated-tdi-normalised"><td><a href="#uncalibrated-tdi-normalised"><code>uncalibrated-tdi-normalised</code></a></td><td>Uncalibrated bands were divided by their flown TDI (not an ATBD step); values are DN per TDI stage, not radiance</td><td class="sev">warn</td></tr>
+        <tr id="underexposed-excessive"><td><a href="#underexposed-excessive"><code>underexposed-excessive</code></a></td><td>A band&#x27;s underexposed share of its valid pixels exceeds the fixture threshold</td><td class="sev">error</td></tr>
+      </tbody>
+    </table>
+    <h2 id="category-telemetry">telemetry</h2>
+    <table>
+      <thead><tr><th>Code</th><th>Meaning</th><th>Default severity</th></tr></thead>
+      <tbody>
+        <tr id="acquisition_window_coverage"><td><a href="#acquisition_window_coverage"><code>acquisition_window_coverage</code></a></td><td>Navigation or attitude telemetry does not cover the whole acquisition window</td><td class="sev">set by the check</td></tr>
+        <tr id="altitude_deviation"><td><a href="#altitude_deviation"><code>altitude_deviation</code></a></td><td>The scene&#x27;s mean altitude is far from the nominal orbit altitude</td><td class="sev">set by the check</td></tr>
+        <tr id="anc-derived-writeback-fallback"><td><a href="#anc-derived-writeback-fallback"><code>anc-derived-writeback-fallback</code></a></td><td>Derived-ANC write-back failed; the L1A ANC asset keeps the raw L0 copy</td><td class="sev">warn</td></tr>
+        <tr id="anc-orbit-replaced-by-tle"><td><a href="#anc-orbit-replaced-by-tle"><code>anc-orbit-replaced-by-tle</code></a></td><td>GNSS-degraded pass: the ANC orbit was replaced by the TLE-propagated orbit</td><td class="sev">warn</td></tr>
+        <tr id="anc-orbit-retimed"><td><a href="#anc-orbit-retimed"><code>anc-orbit-retimed</code></a></td><td>GNSS-locked pass: the ANC orbit time tags were corrected to a confirmed ground TLE along track</td><td class="sev">warn</td></tr>
+        <tr id="anc-orbit-uncorrected"><td><a href="#anc-orbit-uncorrected"><code>anc-orbit-uncorrected</code></a></td><td>ANC orbit disagrees with a fresh TLE beyond the error threshold and was not corrected</td><td class="sev">error</td></tr>
+        <tr id="ancillary-coverage-skipped"><td><a href="#ancillary-coverage-skipped"><code>ancillary-coverage-skipped</code></a></td><td>Ancillary coverage raised and was skipped</td><td class="sev">warn</td></tr>
+        <tr id="ancillary-file-skipped"><td><a href="#ancillary-file-skipped"><code>ancillary-file-skipped</code></a></td><td>Writing the ancillary (ANC) file raised and was skipped</td><td class="sev">warn</td></tr>
+        <tr id="ancillary_missing"><td><a href="#ancillary_missing"><code>ancillary_missing</code></a></td><td>No ancillary file was built; navigation and attitude telemetry are unavailable</td><td class="sev">set by the check</td></tr>
+        <tr id="attitude-filter-guard-bypass"><td><a href="#attitude-filter-guard-bypass"><code>attitude-filter-guard-bypass</code></a></td><td>Attitude filtering skipped: sustained body rate exceeds the dynamics-guard bound</td><td class="sev">warn</td></tr>
+        <tr id="earth_in_view"><td><a href="#earth_in_view"><code>earth_in_view</code></a></td><td>the camera boresight never intersected the Earth during the acquisition</td><td class="sev">set by the check</td></tr>
+        <tr id="earth_pointing"><td><a href="#earth_pointing"><code>earth_pointing</code></a></td><td>The camera boresight never came close enough to the commanded line of sight</td><td class="sev">set by the check</td></tr>
+        <tr id="gaps"><td><a href="#gaps"><code>gaps</code></a></td><td>A navigation or attitude telemetry gap is longer than the allowed limit</td><td class="sev">set by the check</td></tr>
+        <tr id="gnss_lock_pct"><td><a href="#gnss_lock_pct"><code>gnss_lock_pct</code></a></td><td>The GNSS receiver was not locked during the acquisition</td><td class="sev">set by the check</td></tr>
+        <tr id="missing_l0_qa"><td><a href="#missing_l0_qa"><code>missing_l0_qa</code></a></td><td>The L0 product carried no telemetry QA to inherit</td><td class="sev">set by the check</td></tr>
+        <tr id="missing_telemetry"><td><a href="#missing_telemetry"><code>missing_telemetry</code></a></td><td>The ancillary file has no navigation or no attitude samples</td><td class="sev">set by the check</td></tr>
+        <tr id="orbit_number_placeholder"><td><a href="#orbit_number_placeholder"><code>orbit_number_placeholder</code></a></td><td>The orbit number is a placeholder, not the real orbit count</td><td class="sev">set by the check</td></tr>
+        <tr id="orbit_vs_tle"><td><a href="#orbit_vs_tle"><code>orbit_vs_tle</code></a></td><td>The telemetry orbit disagrees with the TLE propagation</td><td class="sev">set by the check</td></tr>
+        <tr id="outliers"><td><a href="#outliers"><code>outliers</code></a></td><td>Too many navigation, attitude or angular-rate samples are outliers</td><td class="sev">set by the check</td></tr>
+        <tr id="processing_stopped"><td><a href="#processing_stopped"><code>processing_stopped</code></a></td><td>Processing was stopped for this activity by a rules overlay</td><td class="sev">set by the check</td></tr>
+        <tr id="resample-fallback"><td><a href="#resample-fallback"><code>resample-fallback</code></a></td><td>Ancillary derivation failed or was refused; raw stream used</td><td class="sev">warn</td></tr>
+        <tr id="telemetry-qa-skipped"><td><a href="#telemetry-qa-skipped"><code>telemetry-qa-skipped</code></a></td><td>Telemetry QA raised and was skipped</td><td class="sev">warn</td></tr>
+        <tr id="telemetry_out_of_window"><td><a href="#telemetry_out_of_window"><code>telemetry_out_of_window</code></a></td><td>Telemetry samples outside the acquisition window were dropped</td><td class="sev">set by the check</td></tr>
+        <tr id="telemetry_qa_unavailable"><td><a href="#telemetry_qa_unavailable"><code>telemetry_qa_unavailable</code></a></td><td>The ancillary file could not be read, so the telemetry checks did not run</td><td class="sev">set by the check</td></tr>
+        <tr id="time-sync-skipped"><td><a href="#time-sync-skipped"><code>time-sync-skipped</code></a></td><td>The per-payload time sync raised and was skipped</td><td class="sev">warn</td></tr>
+        <tr id="yaw_alignment"><td><a href="#yaw_alignment"><code>yaw_alignment</code></a></td><td>Residual yaw between the TDI clocking axis and the ground motion is above the limit</td><td class="sev">set by the check</td></tr>
+      </tbody>
+    </table>
+    <h2 id="category-visual">visual</h2>
+    <table>
+      <thead><tr><th>Code</th><th>Meaning</th><th>Default severity</th></tr></thead>
+      <tbody>
+        <tr id="l0-quicklook-failed"><td><a href="#l0-quicklook-failed"><code>l0-quicklook-failed</code></a></td><td>L0 quicklook render failed / no candidate bands</td><td class="sev">info</td></tr>
+        <tr id="l0-visual-failed"><td><a href="#l0-visual-failed"><code>l0-visual-failed</code></a></td><td>L0 visual generation failed</td><td class="sev">info</td></tr>
+        <tr id="l1a-visual-failed"><td><a href="#l1a-visual-failed"><code>l1a-visual-failed</code></a></td><td>L1A visual generation failed</td><td class="sev">info</td></tr>
+        <tr id="l1b-visual-failed"><td><a href="#l1b-visual-failed"><code>l1b-visual-failed</code></a></td><td>L1B visual generation failed</td><td class="sev">info</td></tr>
+        <tr id="l1c-visual-failed"><td><a href="#l1c-visual-failed"><code>l1c-visual-failed</code></a></td><td>L1C visual generation failed</td><td class="sev">info</td></tr>
+        <tr id="l2a-visual-failed"><td><a href="#l2a-visual-failed"><code>l2a-visual-failed</code></a></td><td>L2A visual generation failed</td><td class="sev">info</td></tr>
+      </tbody>
+    </table>
+  </body>
+</html>

@@ -102,6 +102,19 @@ Keep the directory layout `<extension>/<version>/schema.json`; the `$id` inside 
 match its public URL. If the repository or host ever changes, update every `$id` and the
 `BASE_URL` in `scripts/verify_ids.py` accordingly.
 
+### Anomaly codes page
+
+[opencosmos-qa/anomaly-codes.html](opencosmos-qa/anomaly-codes.html) lists every anomaly code
+that can appear in `opencosmos:qa:routing_codes`, with its meaning. Each entry of
+`opencosmos:qa:routing_reasons` ends with a link to its code's row, for example
+`https://opencosmos.github.io/stac-extensions/opencosmos-qa/anomaly-codes.html#abscal-gain-implausible`.
+The page has no version in its path, because codes are added more often than the schema changes.
+
+Do not edit the page by hand. It is generated from the anomaly catalogue of the processors that
+write the items (`scripts/gen_anomaly_codes_page.py` in microsat-processors). That repository
+keeps a copy, and a test fails when the copy no longer matches the catalogue. To publish a new
+version, regenerate it there with `--out` pointing at this file.
+
 ## Versioning
 
 Extensions are versioned in the URL (`v1.0.0`). Make backwards-incompatible changes under a new
