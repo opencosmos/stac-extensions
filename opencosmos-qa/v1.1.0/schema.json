@@ -99,7 +99,7 @@
         "opencosmos:qa:routing_reasons": {
           "type": "array",
           "title": "Routing Reasons",
-          "description": "Human-readable reasons, one per anomaly that routed the item, each starting with its code and naming the concrete cause where the processor knows it. A reason taken from a parent product starts with 'inherited from <parent item id>: '.",
+          "description": "Human-readable reasons, one per anomaly that routed the item, each starting with its code, naming the concrete cause where the processor knows it, and ending with a link to the code's row on the anomaly codes page in parentheses (https://opencosmos.github.io/stac-extensions/opencosmos-qa/anomaly-codes.html#<code>). A reason taken from a parent product starts with 'inherited from <parent item id>: '.",
           "items": {
             "type": "string"
           }
